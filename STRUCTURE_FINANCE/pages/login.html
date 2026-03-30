@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rikkei Cinema - Đăng nhập</title>
+    <link rel="stylesheet" href="../css/login.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="../assets/icons/Icon.png" alt="Icon" />
+        <img src="../assets/fonts/Rikkei Cinema.png" alt="Rikkei Cinema" />
+      </div>
+
+      <nav class="nav">
+        <a href="#">Trang Chủ</a>
+        <a href="#">Thông Tin</a>
+        <a href="#">Liên Hệ</a>
+        <button class="btn-login-top">Đăng Nhập</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="login-card">
+        <div class="card-header-img">
+          <img src="../assets/images/Background.png" alt="popcorn" />
+        </div>
+
+        <h1>Chào mừng quay trở lại</h1>
+
+        <form>
+          <div class="input-group">
+            <label>Email</label>
+            <div class="input-wrapper">
+              <input type="email" placeholder="Nhập email của bạn" />
+              <img src="../assets/icons/Container.png" class="input-icon" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <div class="input-wrapper">
+              <input type="password" placeholder="Nhập mật khẩu của bạn" />
+              <img src="../assets/icons/Container (1).png" class="eye-icon" />
+            </div>
+          </div>
+
+          <div class="options">
+            <div class="remember-me">
+              <input type="checkbox" id="remember" />
+              <label for="remember">Ghi nhớ đăng nhập</label>
+            </div>
+            <a href="#" class="forgot-pwd">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Đăng nhập
+            <img
+              src="../assets/icons/login-icon.png"
+              alt=""
+              style="width: 16px; margin-left: 8px"
+            />
+          </button>
+        </form>
+
+        <p class="footer-link">
+          Bạn chưa có tài khoản?
+          <a href="../pages/register.html">Đăng ký ngay</a>
+        </p>
+      </div>
+    </main>
+    <script src="../js/login.js"></script>
+  </body>
+</html>

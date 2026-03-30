@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rikkei Cinema - Đăng ký</title>
+    <link rel="stylesheet" href="../css/register.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="../assets/icons/Icon.png" alt="Rikkei Cinema" />
+        <img src="../assets/fonts/Rikkei Cinema.png" alt="Rikkei Cinema" />
+      </div>
+      <nav class="nav">
+        <a href="#">Trang Chủ</a>
+        <a href="#">Thông Tin</a>
+        <a href="#">Liên Hệ</a>
+        <a href="../pages/login.html"
+          ><button class="btn-login-top">Đăng Nhập</button></a
+        >
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="register-card">
+        <h1>Tạo tài khoản mới</h1>
+        <p class="subtitle">Đăng ký để đặt vé xem phim ngay hôm nay</p>
+
+        <form>
+          <div class="input-group">
+            <label>Họ và tên</label>
+            <input id="name" type="text" placeholder="Nguyễn Văn A" />
+            <span id="errorName"></span>
+          </div>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input id="email" type="email" placeholder="email@example.com" />
+            <span id="errorEmail"></span>
+          </div>
+
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <div class="password-wrapper">
+              <input id="passcode" type="password" placeholder="******" />
+              <img
+                src="../assets/icons/Button.png"
+                class="eye-icon"
+                alt="show password"
+              />
+              <span id="errorPasscode"></span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Xác nhận mật khẩu</label>
+            <div class="password-wrapper">
+              <input id="confirm-passcode" type="password" placeholder="******" />
+              <img
+                src="../assets/icons/Button.png"
+                class="eye-icon"
+                alt="show password"
+              />
+              <span id="errorConfirmPasscode"></span>
+            </div>
+          </div>
+
+          <div class="terms">
+            <input type="checkbox" id="agree" />
+            <label for="agree"
+              >Tôi đồng ý với <a href="#">điều khoản sử dụng</a> và chính sách
+              bảo mật của CineEdu.</label
+            >
+          </div>
+
+          <button onclick="handleSubmit()" type="submit" class="btn-submit">Đăng ký &rarr;</button>
+        </form>
+
+        <p class="footer-link">
+          Đã có tài khoản? <a href="../pages/login.html">Đăng nhập ngay</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 RikkeiEdu. Tất cả quyền được bảo mật.</p>
+    </footer>
+    <script src="../js/register.js"></script>
+  </body>
+</html>
