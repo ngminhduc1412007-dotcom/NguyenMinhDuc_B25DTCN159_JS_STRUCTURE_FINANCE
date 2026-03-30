@@ -15,7 +15,6 @@ body {
   min-height: 100vh;
 }
 
-/* Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -50,7 +49,6 @@ body {
   font-weight: bold;
 }
 
-/* Container & Card */
 .container {
   display: flex;
   justify-content: center;
@@ -81,7 +79,6 @@ body {
   line-height: 1.4;
 }
 
-/* Form */
 form {
   padding: 0 40px;
 }
@@ -121,7 +118,6 @@ form {
   opacity: 0.6;
 }
 
-/* Options (Remember & Forgot) */
 .options {
   display: flex;
   justify-content: space-between;
@@ -142,7 +138,6 @@ form {
   text-decoration: none;
 }
 
-/* Button Submit */
 .btn-submit {
   width: 100%;
   background: #e50914;
