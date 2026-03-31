@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rikkei Cinema - Đăng ký</title>
     <link rel="stylesheet" href="../css/register.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
   </head>
   <body>
     <header class="header">
@@ -13,7 +14,7 @@
         <img src="../assets/fonts/Rikkei Cinema.png" alt="Rikkei Cinema" />
       </div>
       <nav class="nav">
-        <a href="#">Trang Chủ</a>
+        <a href="../pages/index.html">Trang Chủ</a>
         <a href="#">Thông Tin</a>
         <a href="#">Liên Hệ</a>
         <a href="../pages/login.html"
@@ -27,7 +28,7 @@
         <h1>Tạo tài khoản mới</h1>
         <p class="subtitle">Đăng ký để đặt vé xem phim ngay hôm nay</p>
 
-        <form>
+        <form onsubmit="return handleSubmit(event)">
           <div class="input-group">
             <label>Họ và tên</label>
             <input id="name" type="text" placeholder="Nguyễn Văn A" />
@@ -74,7 +75,7 @@
             >
           </div>
 
-          <button onclick="handleSubmit()" type="submit" class="btn-submit">Đăng ký &rarr;</button>
+          <button type="submit" class="btn-submit">Đăng ký &rarr;</button>
         </form>
 
         <p class="footer-link">
@@ -86,6 +87,7 @@
     <footer class="footer">
       <p>© 2026 RikkeiEdu. Tất cả quyền được bảo mật.</p>
     </footer>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <script src="../js/register.js"></script>
   </body>
 </html>

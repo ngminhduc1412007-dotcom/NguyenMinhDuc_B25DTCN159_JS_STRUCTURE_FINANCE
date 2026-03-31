@@ -12,7 +12,7 @@ body {
   background-size: cover;
   background-position: center;
   color: white;
-  min-height: 100vh;
+  min-height: 120vh;
 }
 
 .header {
@@ -33,14 +33,14 @@ body {
 }
 
 .nav a {
-  color: #CBD5E1;
+  color: #cbd5e1;
   text-decoration: none;
   margin-right: 25px;
   font-size: 14px;
 }
 
 .btn-login-top {
-  background-color: #E60A15;
+  background-color: #e60a15;
   color: white;
   border: none;
   padding: 8px 20px;
@@ -66,6 +66,10 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
+.header {
+  background: #181111;
+}
+
 .card-header-img img {
   width: 100%;
   display: block;
@@ -84,8 +88,18 @@ form {
 }
 
 .input-group {
+  position: relative;
+  margin-bottom: 25px;
   text-align: left;
   margin-bottom: 20px;
+}
+
+.input-group span {
+  color: #e60a15;
+  font-size: 12px;
+  position: absolute;
+  bottom: -18px;
+  left: 0;
 }
 
 .input-group label {
@@ -162,4 +176,90 @@ form {
 .footer-link a {
   color: #e50914;
   text-decoration: none;
+}
+
+/* Giao diện tổng thể của Toast */
+.toastify {
+  background: #1e2532 !important; /* Màu nền dark blue-slate đúng như ảnh */
+  color: #ffffff !important;
+  padding: 0 !important; /* Reset padding để thanh border-left sát mép */
+  border-radius: 6px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  min-width: 380px;
+  display: flex !important;
+  align-items: stretch !important;
+  opacity: 1 !important;
+}
+
+/* Wrapper bao bên trong để tạo padding và border-left */
+.toast-custom-wrapper {
+  display: flex;
+  align-items: flex-start;
+  padding: 18px 20px;
+  width: 100%;
+  position: relative;
+  border-left: 5px solid transparent; /* Độ dày thanh màu */
+  border-radius: 6px 0 0 6px;
+}
+
+/* Trạng thái thành công */
+.toast-success .toast-custom-wrapper {
+  border-left-color: #28a745 !important;
+}
+.toast-success .toast-icon {
+  color: #28a745;
+}
+
+/* Trạng thái lỗi */
+.toast-error .toast-custom-wrapper {
+  border-left-color: #e63946 !important; /* Màu đỏ của bạn */
+}
+.toast-error .toast-icon {
+  color: #e63946;
+}
+
+/* Icon tròn */
+.toast-icon {
+  font-size: 22px;
+  margin-right: 15px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nội dung chữ */
+.toast-content {
+  display: flex;
+  flex-direction: column;
+  padding-right: 30px; /* Tránh đè lên nút X */
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+.toast-message {
+  font-size: 14px;
+  color: #a0aec0; /* Màu xám nhẹ cho nội dung */
+  line-height: 1.4;
+}
+
+/* Nút X đóng */
+.toastify .toast-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  color: #4a5568 !important;
+  font-size: 18px;
+  opacity: 0.7;
+  text-decoration: none;
+}
+
+.toastify .toast-close:hover {
+  opacity: 1;
+  color: white !important;
 }
