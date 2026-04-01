@@ -1,9 +1,18 @@
 function showConfirmLogout() {
+  let maxToasts = 1;
+  let currentToasts = document.querySelectorAll(".toastify");
+
+  if (currentToasts.length >= maxToasts) {
+    currentToasts[0].remove();
+  }
   let toastConfirm = Toastify({
     text: `
         <div class="toast-confirm-container">
             <div class="toast-content">
-                <div class="toast-title">Xác nhận</div>
+                <div class="toast-title">
+                  <h3>Xác nhận xóa</h3>
+                  <span id="cancelLogout" class="btn-toast-cancel">❌</span>
+                </div>
                 <div class="toast-message">Bạn có chắc muốn đăng xuất không?</div>
             </div>
             <div class="toast-actions">

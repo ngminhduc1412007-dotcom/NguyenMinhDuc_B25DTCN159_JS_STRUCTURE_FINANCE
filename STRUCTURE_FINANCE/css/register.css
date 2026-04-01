@@ -21,10 +21,20 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 60px;
+  position: absolute;
+  width: 100%;
+  z-index: 100;
+  background: #11182799;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo img {
-  height: 15px;
+  height: 20px;
 }
 
 .nav a {
@@ -81,13 +91,13 @@ body {
 }
 
 .input-group span {
-    color: #E60A15;     
-    font-size: 12px;    
-    margin-top: 4px;  
-    display: block;    
-    min-height: 16px;   
-    text-align: left;    
-    font-weight: normal;
+  color: #e60a15;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+  min-height: 16px;
+  text-align: left;
+  font-weight: normal;
 }
 
 .input-group label {
@@ -164,7 +174,6 @@ body {
 }
 
 .footer {
-  background-color: black;
   text-align: center;
   padding: 20px;
   font-size: 12px;
