@@ -8,7 +8,7 @@ let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     duration: 166,
     releaseDate: "01/03/2024",
     status: 1, // 0: "Đã chiếu", 1: "Đang chiếu", 2: "Sắp chiếu"
-    posterUrl: "../assets/images/60991d37f21899c8098aa4cc1a2cd38a52307b96.jpg",
+    posterUrl: "https://mensfolio.vn/wp-content/uploads/2024/03/11032024_MFonline_dune2review4.jpg",
     description:
       "Tiếp nối phần trước, Paul Atreides hợp nhất với Fremen để trả thù gia tộc Harkonnen và đối mặt với số phận của vũ trụ.",
     ticketPrice: 95000,
@@ -21,7 +21,7 @@ let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     duration: 94,
     releaseDate: "08/03/2024",
     status: 1,
-    posterUrl: "../assets/images/cc67125c31f8203b0c338f78af94b47ebaec3db0.jpg",
+    posterUrl: "https://metiz.vn/media/uploads/2024/03/06/kung-fu-panda-4.jpg",
     description:
       "Po tiếp tục hành trình trở thành Chiến binh Rồng, đối mặt với kẻ thù mới và tìm người kế nhiệm.",
     ticketPrice: 80000,
@@ -34,7 +34,7 @@ let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     duration: 115,
     releaseDate: "29/03/2024",
     status: 2,
-    posterUrl: "../assets/images/c96318ede5a6e6852ee3dae60bb6e8c95536af8c.jpg",
+    posterUrl: "https://m.media-amazon.com/images/M/MV5BMTY0N2MzODctY2ExYy00OWYxLTkyNDItMTVhZGIxZjliZjU5XkEyXkFqcGc@._V1_.jpg",
     description:
       "Godzilla và Kong hợp sức chống lại mối đe dọa mới từ lòng đất.",
     ticketPrice: 80000,
@@ -47,7 +47,7 @@ let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     duration: 131,
     releaseDate: "10/02/2024",
     status: 0,
-    posterUrl: "../assets/images/cffcc0039a61b63eb63302152d84f06c1a509083.jpg",
+    posterUrl: "https://cdn-images.vtv.vn/562122370168008704/2023/11/28/photo-1-17011453442011344132442.jpg",
     description:
       "Câu chuyện về một người phụ nữ mạnh mẽ đối mặt với những biến cố trong cuộc sống.",
     ticketPrice: 80000,
@@ -60,12 +60,16 @@ let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     duration: 134,
     releaseDate: "15/03/2024",
     status: 1,
-    posterUrl: "../assets/images/28c160ae8cfb67d913ca8ccc6d246d3d4bd0f686.jpg",
+    posterUrl: "https://www.elle.vn/wp-content/uploads/2024/03/17/576655/exhuma-1.jpg",
     description:
       "Một nhóm chuyên gia phong thủy khai quật mộ cổ và đối mặt với lời nguyền đáng sợ.",
     ticketPrice: 80000,
   },
 ];
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+}
 
 function renderNowShowingMovies() {
   let movieGrid = document.getElementById("movie-grid-now");
@@ -93,5 +97,4 @@ function renderNowShowingMovies() {
   }).join("");
   movieGrid.innerHTML = newHtmlContent;
 }
-
 renderNowShowingMovies();

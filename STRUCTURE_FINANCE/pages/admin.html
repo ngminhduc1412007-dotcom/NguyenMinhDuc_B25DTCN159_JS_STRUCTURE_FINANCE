@@ -8,7 +8,11 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="../css/admin.css" />
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
   </head>
 
   <body>
@@ -23,7 +27,7 @@
         <div class="item"><i class="fa-solid fa-ticket"></i> Quản lý vé</div>
       </div>
       <div class="user">
-        <img src="https://via.placeholder.com/40" class="avatar" />
+        <img src="../assets/images/Image+Border.png" class="avatar" />
         <div class="user-info">
           <b>Admin Quản Lý</b><br />
           <small>LQTuan@rikkei.edu.vn</small>
@@ -43,7 +47,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="searchInput" placeholder="Tìm tên phim..." />
           </div>
-          <button class="btn-red">+ Thêm phim mới</button>
+          <button class="btn-red" id="btnAddMovie">+ Thêm phim mới</button>
         </div>
       </div>
 
@@ -70,7 +74,10 @@
           <tbody id="movieTableBody">
             <tr data-status="dang-chieu">
               <td>
-                <img src="https://via.placeholder.com/50x70" class="poster" />
+                <img
+                  src="https://placehold.co/50x70?text=Dune"
+                  class="poster"
+                />
               </td>
               <td>
                 <b>Dune: Part Two</b><br /><small
@@ -86,13 +93,16 @@
               <td>01/03/2024</td>
               <td><span class="st st-green">Đang chiếu</span></td>
               <td class="icon-btns">
-                <i class="fa-solid fa-pen"></i>
-                <i class="fa-solid fa-circle-xmark"></i>
+                <button class="fa-solid fa-pen"></button>
+                <button class="fa-solid fa-circle-xmark"></button>
               </td>
             </tr>
             <tr data-status="sap-chieu">
               <td>
-                <img src="https://via.placeholder.com/50x70" class="poster" />
+                <img
+                  src="https://placehold.co/50x70?text=Godzilla"
+                  class="poster"
+                />
               </td>
               <td><b>Godzilla x Kong</b><br /><small>Đế Chế Mới</small></td>
               <td><span class="tag">Hành động</span></td>
@@ -100,15 +110,15 @@
               <td>29/03/2024</td>
               <td><span class="st st-yellow">Sắp chiếu</span></td>
               <td class="icon-btns">
-                <i class="fa-solid fa-pen"></i>
-                <i class="fa-solid fa-circle-xmark"></i>
+                <button class="fa-solid fa-pen"></button>
+                <button class="fa-solid fa-circle-xmark"></button>
               </td>
             </tr>
           </tbody>
         </table>
 
         <div class="pagination">
-          <span>Hiển thị 1-5 trên 24 phim</span>
+          <span>Hiển thị <b>1-5</b> trên <b>24</b> phim</span>
           <div class="pages">
             <button><i class="fa-solid fa-chevron-left"></i></button>
             <button class="active">1</button>
@@ -121,7 +131,227 @@
         </div>
       </div>
     </div>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <!-- ==================== MODAL XÁC NHẬN ĐĂNG XUẤT ==================== -->
+    <div id="logout-confirm-modal" class="modal-overlay delete-modal">
+      <div class="modal-box delete-box">
+        <div class="delete-header">
+          <div class="warning-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </div>
+          <h2 class="modal-title">Đăng xuất</h2>
+        </div>
+
+        <div class="delete-body">
+          <p>Bạn có chắc chắn muốn đăng xuất khỏi hệ thống không?</p>
+          <p class="warning-text">
+            Bạn sẽ cần đăng nhập lại để truy cập trang quản trị.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel-logout">Hủy</button>
+          <button class="btn-delete" id="btn-confirm-logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất ngay
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Thêm phim -->
+    <div id="modal-overlay" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Thêm Phim Mới</h2>
+          <button class="modal-close" id="modal-close">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group full">
+            <label>Tên phim <span class="required">*</span></label>
+            <input type="text" id="input-title" placeholder="Nhập tên phim" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Thể loại <span class="required">*</span></label>
+              <select id="input-genre">
+                <option value="">Chọn thể loại</option>
+                <option>Hành động</option>
+                <option>Viễn tưởng</option>
+                <option>Hoạt hình</option>
+                <option>Kinh dị</option>
+                <option>Tâm lý</option>
+                <option>Hài</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Thời lượng (phút) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="input-duration"
+                placeholder="Ví dụ: 120"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ngày khởi chiếu <span class="required">*</span></label>
+              <input type="date" id="input-date" />
+            </div>
+            <div class="form-group">
+              <label>Trạng thái <span class="required">*</span></label>
+              <select id="input-status">
+                <option value="1">Đang chiếu</option>
+                <option value="2">Sắp chiếu</option>
+                <option value="0">Đã chiếu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Giá vé <span class="required">*</span></label>
+            <input
+              type="text"
+              id="input-price"
+              placeholder="Nhập giá vé ...."
+            />
+          </div>
+
+          <div class="form-group full">
+            <label>URL Ảnh bìa</label>
+            <div class="poster-input-group">
+              <input
+                type="text"
+                id="input-poster"
+                placeholder="https://example.com/poster.jpg"
+              />
+              <button type="button" id="btn-upload" class="btn-upload">
+                <i class="fa-solid fa-upload"></i> Tải Ảnh
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Mô tả ngắn</label>
+            <textarea
+              id="input-desc"
+              placeholder="Nhập tóm tắt nội dung phim..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel-modal">Hủy</button>
+          <button class="btn-submit" id="btn-submit-modal">+ Thêm mới</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL CẬP NHẬT PHIM ==================== -->
+    <div id="editMovieModal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Cập Nhật Thông Tin Phim</h2>
+          <button class="modal-close" id="edit-modal-close">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <input type="hidden" id="edit-id" />
+
+          <div class="form-group full">
+            <label>Tên phim <span class="required">*</span></label>
+            <input type="text" id="edit-title" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Thể loại <span class="required">*</span></label>
+              <input
+                type="text"
+                id="edit-genre"
+                placeholder="Hành động, Viễn tưởng"
+              />
+            </div>
+            <div class="form-group">
+              <label>Thời lượng (phút) <span class="required">*</span></label>
+              <input type="number" id="edit-duration" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ngày khởi chiếu <span class="required">*</span></label>
+              <input type="date" id="edit-date" />
+            </div>
+            <div class="form-group">
+              <label>Trạng thái <span class="required">*</span></label>
+              <select id="edit-status">
+                <option value="1">Đang chiếu</option>
+                <option value="2">Sắp chiếu</option>
+                <option value="0">Đã chiếu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Giá vé <span class="required">*</span></label>
+            <input type="number" id="edit-price" placeholder="90000" />
+          </div>
+
+          <div class="form-group full">
+            <label>URL Ảnh bìa</label>
+            <div class="poster-input-group">
+              <input type="text" id="edit-poster" placeholder="https://..." />
+              <button type="button" class="btn-upload">
+                <i class="fa-solid fa-upload"></i> Tải Ảnh
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Mô tả ngắn</label>
+            <textarea id="edit-desc"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel-edit">Hủy</button>
+          <button class="btn-submit" id="btn-update">💾 Cập nhật</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN XÓA ==================== -->
+    <div id="delete-confirm-modal" class="modal-overlay delete-modal">
+      <div class="modal-box delete-box">
+        <div class="delete-header">
+          <div class="warning-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h2 class="modal-title">Xác nhận xóa phim</h2>
+        </div>
+
+        <div class="delete-body">
+          <p>
+            Bạn có chắc chắn muốn xóa phim
+            <strong id="delete-movie-name"></strong> không?
+          </p>
+          <p class="warning-text">Hành động này không thể hoàn tác.</p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel-delete">Hủy</button>
+          <button class="btn-delete" id="btn-confirm-delete">Xóa ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
     <script src="../js/admin.js"></script>
   </body>
 </html>
