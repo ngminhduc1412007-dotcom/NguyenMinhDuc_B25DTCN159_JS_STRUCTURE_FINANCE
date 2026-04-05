@@ -23,8 +23,17 @@ body {
    font-size: 1.2rem;
 }
 
+.logo a {
+  text-decoration: none;
+  color: white;
+}
+
+.logo i {
+  color: #e50914;
+}
+
 .logo span {
-   color: white;
+   color: #e50914;
 }
 
 .menu {
@@ -38,6 +47,17 @@ body {
    display: flex;
    align-items: center;
    gap: 10px;
+   transition: 0.3s;
+}
+
+.item a {
+  text-decoration: none;
+  color: var(--text-gray);
+}
+
+.item:hover {
+  background-color: #2a1e1e;
+  color: white;
 }
 
 .item.active {
@@ -223,71 +243,115 @@ small {
    font-size: 16px;
 }
 
+.action-buttons button {
+  background: transparent; /* Ẩn màu nền */
+  border: none;
+}
+
+/* ====================== PHÂN TRANG NÂNG CAO ====================== */
 .pagination {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-   margin-top: 20px;
-   color: #888;
-   font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #332222;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.pagination span {
+  font-weight: 500;
 }
 
 .pages {
-   display: flex;
-   gap: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .pages button {
-   background: none;
-   border: 1px solid #332222;
-   color: #888;
-   width: 30px;
-   height: 30px;
-   border-radius: 4px;
-   cursor: pointer;
-}
-
-.pages button.active {
-   border-color: #e50914;
-   color: #e50914;
-}
-
-/* ====================== MODAL MỚI ====================== */
-:root {
-  --primary-red: #e11d48;
-  --border-color: #3f2f66;
-  --text-white: #f0e9ff;
-  --text-gray: #a89cc1;
-  --bg-input: #25213a;
-}
-
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.88);
-  z-index: 10000;
+  background: #241414;
+  border: 1px solid #332222;
+  color: #aaa;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.pages button:hover:not(:disabled) {
+  background: #332222;
+  color: #fff;
+  border-color: #4a3a3a;
+}
+
+.pages button.active {
+  background: #e50914;
+  color: white;
+  border-color: #e50914;
+  font-weight: 600;
+}
+
+.pages button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Nút Previous / Next đẹp hơn */
+.pages button i {
+  font-size: 1rem;
+}
+
+/* ====================== BIẾN MÀU SẮC (THEO ẢNH MẪU) ====================== */
+:root {
+  --bg-overlay: rgba(0, 0, 0, 0.85);
+  --bg-modal: #1a1616;         /* Nền nâu đen cực tối */
+  --bg-header: #241e1e;        /* Nền header/footer */
+  --bg-input: #2a2222;         /* Nền ô nhập liệu */
+  --border-color: #3d3131;     /* Viền nâu trầm */
+  --primary-red: #ef4444;      /* Màu đỏ nút Thêm mới */
+  --text-label: #a39494;       /* Màu chữ label xám hồng */
+  --text-white: #ffffff;
+}
+
+/* ====================== CẤU TRÚC OVERLAY (ẨN/HIỆN) ====================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  z-index: 10000;
+  display: none;              /* MẶC ĐỊNH ẨN */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Khi JavaScript thêm class 'active', modal sẽ hiện lên */
 .modal-overlay.active {
   display: flex;
 }
 
+/* ====================== THIẾT KẾ MODAL BOX ====================== */
 .modal-box {
-  background: #1c1828;
-  width: 580px;
-  border-radius: 16px;
+  background: var(--bg-modal);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
-  border: 1px solid #463a6b;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
 .modal-header {
-  padding: 22px 28px;
-  background: #141020;
-  border-bottom: 1px solid #463a6b;
+  padding: 20px 24px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -295,37 +359,30 @@ small {
 
 .modal-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
-  color: #f0e9ff;
+  color: var(--text-white);
 }
 
 .modal-close {
   background: none;
   border: none;
-  font-size: 28px;
-  color: #8b7cb8;
+  font-size: 20px;
+  color: var(--text-label);
   cursor: pointer;
+  transition: color 0.2s;
 }
 
 .modal-close:hover {
-  color: #ff4d6d;
+  color: #fff;
 }
 
+/* ====================== NỘI DUNG FORM ====================== */
 .modal-body {
-  padding: 28px;
+  padding: 24px 32px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group.full {
-  width: 100%;
+  gap: 18px;
 }
 
 .form-row {
@@ -334,157 +391,112 @@ small {
   gap: 20px;
 }
 
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .form-group label {
-  margin-bottom: 8px;
-  font-size: 14.5px;
-  color: #c4b5ff;
+  font-size: 14px;
+  color: var(--text-label);
   font-weight: 500;
 }
 
 .required {
-  color: #ff4d6d;
+  color: #ff4d4d;
 }
 
+/* Style cho Input, Select, Textarea */
 .form-group input,
 .form-group select,
 .form-group textarea {
-  padding: 14px 16px;
-  background: #25213a;
-  border: 1px solid #463a6b;
-  border-radius: 10px;
-  color: #f0e9ff;
-  font-size: 15px;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
-  outline: none;
+  border-color: #634e4e;
 }
 
-textarea {
-  min-height: 110px;
-  resize: vertical;
+.form-group textarea {
+  min-height: 100px;
+  resize: none;
 }
 
-.input-with-btn {
+/* ====================== CỤM URL ẢNH BÌA ====================== */
+.poster-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.poster-input-group input {
+  flex: 1;
+}
+
+.btn-upload {
+  background: #332a2a;
+  color: var(--text-label);
+  border: 1px solid var(--border-color);
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.input-icon {
-  padding: 14px 12px;
-  background: #25213a;
-  border: 1px solid #463a6b;
-  border-radius: 10px 0 0 10px;
-  color: #a89cc1;
+.btn-upload:hover {
+  background: #3d3333;
+  color: #fff;
 }
 
-.btn-upload {
-  padding: 0 18px;
-  background: #3f2f66;
-  color: white;
-  border: none;
-  border-radius: 0 10px 10px 0;
-  cursor: pointer;
-}
-
+/* ====================== FOOTER NÚT BẤM ====================== */
 .modal-footer {
-  padding: 20px 28px 28px;
+  padding: 20px 32px;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  background: #281d49;
-  border-top: 1px solid #ffffff;
 }
 
 .btn-cancel {
-  padding: 12px 28px;
-  background: transparent;
-  color: #c4b5ff;
-  border: 1.5px solid #5a4a8a;
-  border-radius: 10px;
+  padding: 10px 24px;
+  background: #2a2424;
+  color: var(--text-label);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
 }
 
 .btn-cancel:hover {
-  background: #2c2544;
+  background: #332d2d;
 }
 
 .btn-submit {
-  padding: 12px 34px;
-  background: #e11d48;
-  color: white;
+  padding: 10px 24px;
+  background: var(--primary-red);
+  color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .btn-submit:hover {
-  background: #f43f5e;
-}
-
-/* ====================== NÚT TẢI ẢNH ====================== */
-.poster-input-group {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.poster-input-group input {
-  flex: 1;
-  padding: 14px 16px;
-  background: #25213a;
-  border: 1px solid #463a6b;
-  border-radius: 10px;
-  color: #f0e9ff;
-  font-size: 15px;
-}
-
-.poster-input-group input:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
-}
-
-/* Nút Tải Ảnh - làm lại theo phong cách button đẹp */
-.btn-upload {
-  padding: 13px 24px;
-  background: linear-gradient(90deg, #7c3aed, #a855f7);   /* tím gradient đẹp */
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
-}
-
-.btn-upload:hover {
-  background: linear-gradient(90deg, #6d28d9, #9333ea);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
-}
-
-.btn-upload:active {
-  transform: translateY(1px);
-}
-
-/* Nếu muốn nút tím đậm giống ảnh mẫu hơn */
-.btn-upload {
-  background: #6b21a8;           /* tím đậm */
-}
-
-.btn-upload:hover {
-  background: #7e22ce;
+  background: #f87171;
 }
 
 /* Giao diện tổng thể của Toast */
@@ -549,93 +561,153 @@ textarea {
     opacity: 0.5;
 }
 
+/* ====================== TOAST CẬP NHẬT THÀNH CÔNG (THEO ẢNH) ====================== */
+.toastify.success-update {
+  background: #1f2937 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+  min-width: 340px;
+  border-left: 5px solid #10b981;
+}
+
+.toastify.success-update .toast-custom-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 14px;
+}
+
+.toastify.success-update .toast-icon {
+  font-size: 24px;
+  color: #10b981;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toastify.success-update .toast-content {
+  flex: 1;
+}
+
+.toastify.success-update .toast-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.toastify.success-update .toast-message {
+  font-size: 14px;
+  color: #d1d5db;
+  line-height: 1.4;
+}
+
+/* Nút đóng (X) */
+.toastify.success-update .toast-close {
+  color: #9ca3af;
+  opacity: 0.7;
+  font-size: 18px;
+}
+
+.toastify.success-update .toast-close:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
 /* ====================== MODAL XÓA PHIM ====================== */
 .delete-modal .modal-box {
-  background: #1f1b2e;
-  width: 420px;
-  border-radius: 16px;
-  border: 1px solid #4c3f72;
+  background: #111827; /* Nền tối hơn giống ảnh */
+  width: 450px;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
 .delete-header {
-  padding: 28px 24px 10px;
+  padding: 40px 24px 10px;
   text-align: center;
 }
 
+.delete-header h2 {
+  color: #ffffff;
+  font-size: 22px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
 .warning-icon {
-  width: 70px;
-  height: 70px;
-  margin: 0 auto 16px;
-  background: rgba(239, 68, 68, 0.15);
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  /* Vòng tròn nền đỏ tối phía sau biểu tượng */
+  background: rgba(239, 68, 68, 0.1); 
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 35px;
   color: #ef4444;
 }
 
 .delete-body {
-  padding: 0 30px 20px;
+  padding: 10px 40px 30px;
   text-align: center;
-  color: #d1d5db;
-  line-height: 1.5;
+  color: #9ca3af; /* Màu chữ xám nhạt hơn */
+  line-height: 1.6;
+  font-size: 16px;
 }
 
 .delete-body strong {
-  color: #f3e8ff;
-}
-
-.warning-text {
-  color: #f87171;
-  margin-top: 8px;
-  font-size: 14.5px;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .delete-modal .modal-footer {
-  padding: 20px 24px 28px;
-  background: #1f1b2e;
-  border-top: 1px solid #3f2f66;
+  padding: 20px 30px 30px;
+  background: #1f2937; /* Màu nền footer khác biệt một chút */
   display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-
-.btn-delete {
-  background: #ef4444;
-  color: white;
-  padding: 12px 32px;
-  border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 15px;
-  transition: all 0.2s;
-}
-
-.btn-delete:hover {
-  background: #f87171;
-  transform: translateY(-1px);
+  gap: 16px;
+  justify-content: flex-end; /* Đẩy nút sang bên phải theo ảnh */
 }
 
 .btn-cancel {
-  background: transparent;
-  color: #c4b5ff;
-  border: 1.5px solid #5a4a8a;
-  padding: 12px 28px;
-  border-radius: 10px;
+  background: #374151; /* Màu nút Hủy xám đen */
+  color: #d1d5db;
+  border: 1px solid #4b5563;
+  padding: 12px 24px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
 }
 
 .btn-cancel:hover {
-  background: #2c2544;
+  background: #4b5563;
+}
+
+.btn-delete {
+  background: #ef4444; /* Màu đỏ nổi bật */
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  transition: opacity 0.2s;
+}
+
+.btn-delete:hover {
+  opacity: 0.9;
 }
 
 /* ====================== TAG TRẠNG THÁI PHIM ====================== */
 .status-tag {
   padding: 6px 16px;
-  border-radius: 9999px;     /* bo tròn oval */
+  border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
   display: inline-block;

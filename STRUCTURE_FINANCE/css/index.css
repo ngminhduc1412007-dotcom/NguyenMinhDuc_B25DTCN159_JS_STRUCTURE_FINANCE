@@ -71,8 +71,7 @@ nav a:hover {
 .hero {
    height: 100vh;
    min-height: 600px;
-   background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2)),
-      url("../assets/images/85e195bab6c3c3771843f13728ac496b45fd2ad5.png") no-repeat center center;
+   background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2));
    background-size: cover;
    display: flex;
    align-items: center;

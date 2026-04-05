@@ -18,13 +18,13 @@
   <body>
     <div class="sidebar">
       <h2 class="logo">
-        <i class="fa-solid fa-clapperboard"></i> Rikkei <span>Cinema</span>
+        <a href="../pages/index.html"><i class="fa-solid fa-clapperboard"></i> Rikkei <span>Cinema</span></a>
       </h2>
       <div class="menu">
         <div class="item active">
           <i class="fa-solid fa-film"></i> Quản lý phim
         </div>
-        <div class="item"><i class="fa-solid fa-ticket"></i> Quản lý vé</div>
+        <div class="item"><a href="../pages/ticket.html"> <i class="fa-solid fa-ticket"></i> Quản lý vé</a></div>
       </div>
       <div class="user">
         <img src="../assets/images/Image+Border.png" class="avatar" />
@@ -52,10 +52,10 @@
       </div>
 
       <div class="tabs">
-        <button class="t-btn active" data-status="all">Tất cả (24)</button>
-        <button class="t-btn" data-status="dang-chieu">Đang chiếu (8)</button>
-        <button class="t-btn" data-status="sap-chieu">Sắp chiếu (5)</button>
-        <button class="t-btn" data-status="da-chieu">Đã chiếu (11)</button>
+        <button class="t-btn active" data-status="all">Tất cả</button>
+        <button class="t-btn" data-status="dang-chieu">Đang chiếu</button>
+        <button class="t-btn" data-status="sap-chieu">Sắp chiếu</button>
+        <button class="t-btn" data-status="da-chieu">Đã chiếu</button>
       </div>
 
       <div class="card">
@@ -318,7 +318,7 @@
 
         <div class="modal-footer">
           <button class="btn-cancel" id="btn-cancel-edit">Hủy</button>
-          <button class="btn-submit" id="btn-update">💾 Cập nhật</button>
+          <button class="btn-submit" id="btn-update">Cập nhật</button>
         </div>
       </div>
     </div>
@@ -328,17 +328,16 @@
       <div class="modal-box delete-box">
         <div class="delete-header">
           <div class="warning-icon">
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i><img src="../assets/icons/Icon (13).png"> </i>
           </div>
-          <h2 class="modal-title">Xác nhận xóa phim</h2>
+          <h2 class="modal-title">Xác nhận xóa phim</h2>  
         </div>
 
         <div class="delete-body">
           <p>
             Bạn có chắc chắn muốn xóa phim
-            <strong id="delete-movie-name"></strong> không?
+            <strong id="delete-movie-name"></strong> không? Hành động này không thể hoàn tác.
           </p>
-          <p class="warning-text">Hành động này không thể hoàn tác.</p>
         </div>
 
         <div class="modal-footer">
